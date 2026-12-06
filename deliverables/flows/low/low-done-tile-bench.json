@@ -1,0 +1,129 @@
+{
+  "version": "Tile Relay/1",
+  "layout": "conflict",
+  "log": [
+    {
+      "action": "test-A",
+      "traffic": [],
+      "cpu": [
+        2,
+        0
+      ],
+      "ram": [
+        0,
+        0
+      ],
+      "slots": [
+        {
+          "tag": "A",
+          "cells": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "dirty": [
+            0
+          ]
+        },
+        null
+      ]
+    },
+    {
+      "action": "cached-A",
+      "traffic": [],
+      "cpu": [
+        5,
+        0
+      ],
+      "ram": [
+        0,
+        0
+      ],
+      "slots": [
+        {
+          "tag": "A",
+          "cells": [
+            5,
+            0,
+            0,
+            0
+          ],
+          "dirty": [
+            0
+          ]
+        },
+        null
+      ]
+    },
+    {
+      "action": "cached-B",
+      "traffic": [
+        {
+          "tile": "A",
+          "address": 0,
+          "offset": 0,
+          "value": 5,
+          "reason": "eviction"
+        }
+      ],
+      "cpu": [
+        5,
+        7
+      ],
+      "ram": [
+        5,
+        0
+      ],
+      "slots": [
+        {
+          "tag": "B",
+          "cells": [
+            0,
+            0,
+            7,
+            0
+          ],
+          "dirty": [
+            2
+          ]
+        },
+        null
+      ]
+    },
+    {
+      "action": "fence",
+      "traffic": [
+        {
+          "tile": "B",
+          "address": 2,
+          "offset": 2,
+          "value": 7,
+          "reason": "fence"
+        }
+      ],
+      "cpu": [
+        5,
+        7
+      ],
+      "ram": [
+        5,
+        7
+      ],
+      "slots": [
+        {
+          "tag": "B",
+          "cells": [
+            0,
+            0,
+            7,
+            0
+          ],
+          "dirty": []
+        },
+        null
+      ]
+    }
+  ],
+  "checksum": "ae504ece"
+}

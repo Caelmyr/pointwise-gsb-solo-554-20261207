@@ -1,0 +1,202 @@
+{
+  "kind": "tile-relay/screen-ticket/1",
+  "version": "Tile Relay/1",
+  "stage": "A+B",
+  "screen": "retained",
+  "seal": "ae504ece",
+  "source": {
+    "version": "Tile Relay/1",
+    "layout": "conflict",
+    "log": [
+      {
+        "action": "test-A",
+        "traffic": [],
+        "cpu": [
+          2,
+          0
+        ],
+        "ram": [
+          0,
+          0
+        ],
+        "slots": [
+          {
+            "tag": "A",
+            "cells": [
+              2,
+              0,
+              0,
+              0
+            ],
+            "dirty": [
+              0
+            ]
+          },
+          null
+        ]
+      },
+      {
+        "action": "cached-A",
+        "traffic": [],
+        "cpu": [
+          5,
+          0
+        ],
+        "ram": [
+          0,
+          0
+        ],
+        "slots": [
+          {
+            "tag": "A",
+            "cells": [
+              5,
+              0,
+              0,
+              0
+            ],
+            "dirty": [
+              0
+            ]
+          },
+          null
+        ]
+      },
+      {
+        "action": "cached-B",
+        "traffic": [
+          {
+            "tile": "A",
+            "address": 0,
+            "offset": 0,
+            "value": 5,
+            "reason": "eviction"
+          }
+        ],
+        "cpu": [
+          5,
+          7
+        ],
+        "ram": [
+          5,
+          0
+        ],
+        "slots": [
+          {
+            "tag": "B",
+            "cells": [
+              0,
+              0,
+              7,
+              0
+            ],
+            "dirty": [
+              2
+            ]
+          },
+          null
+        ]
+      },
+      {
+        "action": "fence",
+        "traffic": [
+          {
+            "tile": "B",
+            "address": 2,
+            "offset": 2,
+            "value": 7,
+            "reason": "fence"
+          }
+        ],
+        "cpu": [
+          5,
+          7
+        ],
+        "ram": [
+          5,
+          7
+        ],
+        "slots": [
+          {
+            "tag": "B",
+            "cells": [
+              0,
+              0,
+              7,
+              0
+            ],
+            "dirty": []
+          },
+          null
+        ]
+      }
+    ],
+    "checksum": "ae504ece"
+  },
+  "cache": {
+    "screen": "retained",
+    "layout": "conflict",
+    "slots": [
+      {
+        "address": 2,
+        "cells": [
+          0,
+          0,
+          3,
+          0
+        ]
+      },
+      null
+    ]
+  },
+  "probes": [
+    {
+      "tag": 0,
+      "address": 0,
+      "tile": "A",
+      "display": "retained",
+      "screen": "retained",
+      "slot": 0,
+      "offset": 0,
+      "hit": false,
+      "source": "RAM read",
+      "data": [
+        5,
+        0,
+        0,
+        0
+      ],
+      "value": 5,
+      "order": 1
+    },
+    {
+      "tag": 2,
+      "address": 2,
+      "tile": "B",
+      "display": "retained",
+      "screen": "retained",
+      "slot": 0,
+      "offset": 2,
+      "hit": true,
+      "source": "local hit",
+      "data": [
+        0,
+        0,
+        3,
+        0
+      ],
+      "value": 3,
+      "order": 2
+    }
+  ],
+  "verdict": {
+    "code": "stale-rejected",
+    "label": "5/3 真退：Retained 本地旧驻块返回老值 3，不是公开 RAM 的 7",
+    "seen": {
+      "A": 5,
+      "B": 3
+    },
+    "accepted": false
+  },
+  "documentChecksum": "07663d76"
+}

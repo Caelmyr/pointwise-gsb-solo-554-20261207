@@ -1,0 +1,3 @@
+seal,screen,order,tile,address,slot,hit,source,offset,seen_value,public_target,verdict_code,verdict_label
+ae504ece,clear,1,A,0,0,miss,RAM read,0,5,5,accepted,5/7 收：Clear 两端都从公开 RAM 读到目标格
+ae504ece,clear,2,B,2,0,miss,RAM read,2,7,7,accepted,5/7 收：Clear 两端都从公开 RAM 读到目标格

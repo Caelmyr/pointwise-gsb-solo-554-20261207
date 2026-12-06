@@ -1,0 +1,72 @@
+{
+  "version": "Tile Relay/1",
+  "layout": "parallel",
+  "log": [
+    {
+      "action": "test-A",
+      "traffic": [],
+      "cpu": [
+        2,
+        0
+      ],
+      "ram": [
+        0,
+        0
+      ],
+      "slots": [
+        {
+          "tag": "A",
+          "cells": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "dirty": [
+            0
+          ]
+        },
+        null
+      ]
+    },
+    {
+      "action": "test-B",
+      "traffic": [],
+      "cpu": [
+        2,
+        3
+      ],
+      "ram": [
+        0,
+        0
+      ],
+      "slots": [
+        {
+          "tag": "A",
+          "cells": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "dirty": [
+            0
+          ]
+        },
+        {
+          "tag": "B",
+          "cells": [
+            0,
+            0,
+            3,
+            0
+          ],
+          "dirty": [
+            2
+          ]
+        }
+      ]
+    }
+  ],
+  "checksum": "8dd5db8c"
+}

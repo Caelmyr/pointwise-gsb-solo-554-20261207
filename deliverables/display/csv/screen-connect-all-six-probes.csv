@@ -1,0 +1,7 @@
+seal,screen,order,tile,address,slot,hit,source,offset,seen_value,public_target,verdict_code,verdict_label
+ae504ece,clear,1,A,0,0,miss,RAM read,0,5,5,accepted,5/7 收：Clear 两端都从公开 RAM 读到目标格
+ae504ece,clear,2,B,2,0,miss,RAM read,2,7,7,accepted,5/7 收：Clear 两端都从公开 RAM 读到目标格
+ae504ece,retained,1,A,0,0,miss,RAM read,0,5,5,stale-rejected,5/3 真退：Retained 本地旧驻块返回老值 3，不是公开 RAM 的 7
+ae504ece,retained,2,B,2,0,hit,local hit,2,3,7,stale-rejected,5/3 真退：Retained 本地旧驻块返回老值 3，不是公开 RAM 的 7
+ae504ece,masked,1,A,0,0,miss,RAM read,0,5,5,masked-pending,遮挡待：Masked 真读 A=5，B 被遮住有待补
+ae504ece,masked,2,B,2,0,miss,covered,2,,7,masked-pending,遮挡待：Masked 真读 A=5，B 被遮住有待补

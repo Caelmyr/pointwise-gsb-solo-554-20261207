@@ -1,0 +1,8 @@
+<!doctype html><html lang="zh-CN" class="phone-page"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tile Relay · Clear 显示复验</title><link rel="stylesheet" href="bench.css"><script type="module" src="src/screen-page.mjs"></script></head><body class="phone-page">
+<header><div><h1>独立显示复验 · <span id="screen-title">Clear</span></h1><p>Clear：显示端两个块实际都冷，A/B 各从公开 RAM 读一个测试格，期望 5/7 收屏。</p></div></header>
+<main class="phone-main" data-screen="clear">
+<section><h2>1 · 开同一真档与 A 探票</h2><div class="controls"><label class="file">生产者普通存档（低流量成件）<input type="file" id="producer-open" accept="application/json,.json"></label><label class="file">首页分开存的 A 探票<input type="file" id="slip-open" accept="application/json,.json"></label></div><p id="seal-info" class="seal-line">未开档。</p><output id="status" role="status" aria-live="polite"></output></section>
+<section><h2>2 · 显示端地方直映缓存</h2><div id="cache-view" class="cache-view"></div></section>
+<section><h2>3 · 按 A 后 B 真探两次</h2><div class="controls"><button id="probe-a">实读 A</button><button class="primary" id="probe-b">实读 B（本页关键动作）</button></div><div id="probe-records"></div><div id="verdict"></div></section>
+<section><h2>4 · 独立票与接屏 CSV</h2><div class="controls"><button id="save-ticket">存可复开独立票</button><button id="save-csv">接屏 CSV</button><label class="file">复开独立票<input type="file" id="ticket-open" accept="application/json,.json"></label></div><div id="reopen-panel"></div><div class="screen-page-links"><a href="screen.html">三屏接票总页</a><a href="work.html">390 工单页</a><a href="index.html">普通首页</a></div></section>
+</main></body></html>

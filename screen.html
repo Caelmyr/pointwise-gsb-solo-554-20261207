@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tile Relay · 三屏独立显示复验总页</title><link rel="stylesheet" href="bench.css"><script type="module" src="src/screen-hub.mjs"></script></head><body>
+<header><div><h1>三屏独立显示复验</h1><p>同一实际低流量成件（Conflict：cached-A 5 → cached-B 7 → Fence），分别独立送 Clear / Retained / Masked。</p></div></header>
+<main>
+<section><h2>三个 390 宽屏页（各自开档实读 B）</h2><div class="screen-cards">
+<a class="screen-card" href="screen-clear.html" target="_blank" rel="noopener"><h2>Clear</h2><p>显示端两块实际都冷。A、B 各从公开 RAM 读测试格：<strong>5 / 7 → 收</strong>。</p></a>
+<a class="screen-card" href="screen-retained.html" target="_blank" rel="noopener"><h2>Retained</h2><p>显示端直映槽已驻真 B 地址老格 3；A 冷读不分配、不换槽。B 仍返回 <strong>3</strong>：<strong>5 / 3 真退</strong>。</p></a>
+<a class="screen-card" href="screen-masked.html" target="_blank" rel="noopener"><h2>Masked</h2><p>真读 A=5；B 被遮住、无常规像素：<strong>遮挡待补</strong>。</p></a>
+</div><div class="controls"><a class="button-link" href="index.html">回普通首页（先逐屏实读 A 并分开存票）</a><a class="button-link" href="work.html">390 工单续做页</a></div></section>
+<section class="journal"><h2>合并复开独立票 · 接屏 CSV</h2><div class="controls"><label class="file">一次选择三屏独立票（可多选）<input type="file" id="ticket-bundle" accept="application/json,.json" multiple></label><button id="export-csv" disabled>导出合并 接屏 CSV</button></div><div id="hub-status" class="doc-ok" style="display:none"></div><div class="table"><table><thead><tr><th>Screen</th><th>Seal</th><th>Probes</th><th>Verdict</th><th>Reopen</th></tr></thead><tbody id="ticket-rows"></tbody></table></div></section>
+</main></body></html>

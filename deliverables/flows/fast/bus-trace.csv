@@ -1,0 +1,4 @@
+step,action,cpu_A,cpu_B,ram_A,ram_B,writes,bus_data
+0,test-A,2,0,0,0,0,
+1,direct-A,5,0,5,0,4,A:0:0:5:direct|A:0:1:0:direct|A:0:2:0:direct|A:0:3:0:direct
+2,direct-B,5,7,5,7,4,B:2:0:0:direct|B:2:1:0:direct|B:2:2:7:direct|B:2:3:0:direct

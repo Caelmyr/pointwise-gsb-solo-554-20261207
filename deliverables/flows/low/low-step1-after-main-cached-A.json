@@ -1,0 +1,61 @@
+{
+  "version": "Tile Relay/1",
+  "layout": "conflict",
+  "log": [
+    {
+      "action": "test-A",
+      "traffic": [],
+      "cpu": [
+        2,
+        0
+      ],
+      "ram": [
+        0,
+        0
+      ],
+      "slots": [
+        {
+          "tag": "A",
+          "cells": [
+            2,
+            0,
+            0,
+            0
+          ],
+          "dirty": [
+            0
+          ]
+        },
+        null
+      ]
+    },
+    {
+      "action": "cached-A",
+      "traffic": [],
+      "cpu": [
+        5,
+        0
+      ],
+      "ram": [
+        0,
+        0
+      ],
+      "slots": [
+        {
+          "tag": "A",
+          "cells": [
+            5,
+            0,
+            0,
+            0
+          ],
+          "dirty": [
+            0
+          ]
+        },
+        null
+      ]
+    }
+  ],
+  "checksum": "09023888"
+}

@@ -1,0 +1,3 @@
+seal,screen,order,tile,address,slot,hit,source,offset,seen_value,public_target,verdict_code,verdict_label
+ae504ece,masked,1,A,0,0,miss,RAM read,0,5,5,masked-pending,遮挡待：Masked 真读 A=5，B 被遮住有待补
+ae504ece,masked,2,B,2,0,miss,covered,2,,7,masked-pending,遮挡待：Masked 真读 A=5，B 被遮住有待补
