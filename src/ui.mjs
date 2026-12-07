@@ -3,6 +3,7 @@ import { actions,mount,move,published } from './journal.mjs';
 import { displayRead } from './receiver.mjs';
 import { address } from './stock.mjs';
 import { draw } from './view.mjs';
+import { loopHooks,refreshLoop } from './loop-ui.mjs';
 const at=id=>document.getElementById(id);
 const cell=text=>Object.assign(document.createElement('td'),{textContent:String(text)});
 const labels={'test-A':'Cache A test value 2','test-B':'Cache B test value 3','cached-A':'Cache A final value 5','cached-B':'Cache B final value 7','direct-A':'Direct A final value 5','direct-B':'Direct B final value 7',fence:'Publish dirty cells'};
@@ -23,6 +24,8 @@ function render(){
   });
   at('log').replaceChildren(...rows);
   draw(at('cpu-view'),state,'cpu');draw(at('ram-view'),state,'ram');
+  loopHooks.state=state;
+  refreshLoop();
 }
 function apply(update,message){
   try{state=update();render();at('status').value=message;}

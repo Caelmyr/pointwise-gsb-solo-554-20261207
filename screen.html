@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tile Relay — Independent Screen</title><link rel="stylesheet" href="bench.css"><script type="module" src="src/screen-ui.mjs"></script></head>
+<body>
+<header><div><h1>Independent Screen</h1><p>Replay a sealed grayscale loop on locally held physical bits and certify it from real scans.</p></div></header>
+<main>
+<section><h2>Load loop film</h2>
+<div class="controls"><label class="file">Open loop file<input type="file" id="film-open" accept="application/json,.json"></label><label class="file">Open screen handoff<input type="file" id="handoff-open" accept="application/json,.json"></label></div>
+<output id="load-status" role="status" aria-live="polite"></output>
+<div id="mount-box" hidden><div class="controls"><label>Mounted initial bits<select id="mount-mode"><option value="film">Use film frame-7 bits</option><option value="manual">Mount different bits manually</option></select></label><label>A initial<select id="mount-a" disabled><option value="0">0 black</option><option value="1">1 white</option></select></label><label>B initial<select id="mount-b" disabled><option value="0">0 black</option><option value="1">1 white</option></select></label><button id="mount-btn">Mount film</button></div><p id="film-info" class="hint"></p></div>
+</section>
+<section id="run-box" hidden><h2>Reception run</h2>
+<div class="controls"><button class="primary" id="step-btn">Execute next beat</button><button id="play-btn">Play 80 ms beats</button><label>Teaching drop switch<select id="drop-tile"><option value="">No swallowed write</option><option value="A">Swallow tile A write</option><option value="B">Swallow tile B write</option></select></label><button id="reload-btn">Reload for new clean cycle</button></div>
+<output id="run-status" role="status" aria-live="polite"></output>
+<div class="loop-stage"><canvas id="screen-canvas" width="320" height="96"></canvas><div><p id="run-meta"></p><div class="beat-row" id="screen-beats"></div></div></div>
+<div class="table"><table><thead><tr><th>Beat</th><th>Planned writes</th><th>Dropped</th><th>Held A / B</th><th>Scanned A / B</th></tr></thead><tbody id="run-log"></tbody></table></div>
+<div class="controls"><button id="certify-btn" disabled>Certify loop</button><button id="save-handoff-btn">Save screen handoff</button><button id="scan-strip-btn">Download real-scan strip PNG</button></div>
+<output id="cert-status" aria-live="polite"></output>
+<ul id="cert-list"></ul>
+</section>
+<section id="compare-box" hidden><h2>Pixel comparison around a dropped write</h2>
+<div class="controls"><label>Beat frame<input id="compare-beat" type="number" min="0" max="7" value="0"></label><button id="compare-btn">Compare last clean frame with current frame</button></div>
+<canvas id="compare-canvas" width="320" height="64"></canvas>
+<output id="compare-status"></output>
+</section>
+</main></body></html>
